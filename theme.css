@@ -1,0 +1,585 @@
+/* ==========================================================
+   CAPS UNIFIED THEME — Career Alumni Placement System
+   ========================================================== */
+
+/* ── Design Tokens ──────────────────────────────────────── */
+:root {
+    --primary:        #172554;   /* deep navy */
+    --primary-mid:    #1e3a8a;   /* mid navy */
+    --primary-light:  #1e40af;   /* bright navy-blue */
+    --accent:         #3b82f6;   /* sky blue */
+    --success:        #10b981;
+    --warning:        #f59e0b;
+    --danger:         #ef4444;
+
+    --bg-page:        #f1f5f9;
+    --bg-white:       #ffffff;
+    --bg-light:       #f8fafc;
+
+    --text-dark:      #1e293b;
+    --text-mid:       #475569;
+    --text-muted:     #94a3b8;
+
+    --border:         #e5e7eb;
+    --shadow-sm:      0 2px 8px rgba(0,0,0,.07);
+    --shadow-md:      0 4px 18px rgba(0,0,0,.13);
+
+    --radius-sm:      8px;
+    --radius-md:      12px;
+    --radius-lg:      20px;
+    --radius-pill:    50px;
+
+    --sidebar-width:  260px;
+    --topbar-height:  64px;
+}
+
+/* ── Reset / Base ────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg-page);
+    color: var(--text-dark);
+    height: auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important; 
+}
+
+/* ── Dashboard Shell ─────────────────────────────────────── */
+.dashboard-body {
+    display: flex;
+    min-height: 100vh;
+    background: var(--bg-page);
+}
+
+/* ── Sidebar ─────────────────────────────────────────────── */
+.sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--primary);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: 200;
+}
+
+.sidebar-header {
+    padding: 28px 20px 22px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    text-align: center;
+}
+
+.sidebar-logo {
+    width: 180px;
+    margin-bottom: 6px;
+}
+
+.sidebar-header h3 {
+    color: rgba(255,255,255,.7);
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 16px 12px;
+    flex: 1;
+}
+
+.nav-links li {
+    border-radius: var(--radius-sm);
+    transition: .2s;
+}
+
+.nav-links li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    color: rgba(255,255,255,.6);
+    text-decoration: none;
+    font-size: .9rem;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    transition: .2s;
+}
+
+.nav-links li a i {
+    width: 18px;
+    text-align: center;
+    font-size: .95rem;
+}
+
+.nav-links li:hover a,
+.nav-links li.active a {
+    background: rgba(255,255,255,.12);
+    color: #fff;
+}
+
+.nav-links li.active {
+    border-left: 3px solid var(--accent);
+}
+
+.logout-link {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,.1);
+}
+
+/* ── Main Content Area ───────────────────────────────────── */
+.dashboard-main {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Top Navbar (Sidebar-less pages use this) ────────────── */
+.top-navbar {
+    background: var(--primary);
+    padding: .75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,.2);
+    min-height: var(--topbar-height);
+}
+
+.top-navbar .brand {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.top-navbar .brand img { height: 38px; }
+.top-navbar .brand span {
+    color: white;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.nav-links-top {
+    display: flex;
+    gap: .4rem;
+    align-items: center;
+}
+
+.nav-links-top a {
+    color: rgba(255,255,255,.75);
+    text-decoration: none;
+    padding: .4rem .9rem;
+    border-radius: var(--radius-sm);
+    font-size: .88rem;
+    font-weight: 500;
+    transition: .2s;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+}
+
+.nav-links-top a:hover,
+.nav-links-top a.active {
+    background: rgba(255,255,255,.15);
+    color: white;
+}
+
+.nav-links-top a.active {
+    background: rgba(255,255,255,.22);
+    font-weight: 700;
+}
+
+.user-chip {
+    background: rgba(255,255,255,.15);
+    color: white;
+    border-radius: var(--radius-pill);
+    padding: .35rem .9rem;
+    font-size: .85rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+}
+
+.logout-btn-top {
+    color: rgba(255,255,255,.7) !important;
+    border: 1px solid rgba(255,255,255,.2) !important;
+    border-radius: var(--radius-sm) !important;
+    padding: .35rem .75rem !important;
+    font-size: .82rem !important;
+}
+
+.logout-btn-top:hover {
+    background: rgba(255,255,255,.15) !important;
+    color: white !important;
+}
+
+/* ── Content Wrapper ─────────────────────────────────────── */
+.content-wrapper {
+    padding: 32px 36px;
+    flex: 1;
+}
+
+.page-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+}
+
+/* ── Stat Cards ──────────────────────────────────────────── */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-md);
+    padding: 1.2rem 1.4rem;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    border-top: 3px solid var(--border);
+    transition: box-shadow .2s, transform .2s;
+}
+
+.stat-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1;
+}
+
+.stat-number.orange { color: var(--warning); }
+.stat-number.green  { color: var(--success); }
+.stat-number.blue   { color: var(--accent); }
+
+.stat-label {
+    font-size: .8rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* ── Stat Card with Icon (admin style) ───────────────────── */
+.stat-card-icon {
+    background: var(--bg-white);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.5rem;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-left: 5px solid var(--primary);
+    transition: box-shadow .2s;
+}
+
+.stat-card-icon:hover { box-shadow: var(--shadow-md); }
+
+.stat-icon {
+    width: 52px; height: 52px;
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+/* ── Tab Pills ───────────────────────────────────────────── */
+.tab-nav {
+    display: flex;
+    gap: .5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.tab-pill {
+    padding: .45rem 1.2rem;
+    border-radius: var(--radius-pill);
+    border: 2px solid var(--primary);
+    background: var(--bg-white);
+    color: var(--primary);
+    font-weight: 600;
+    font-size: .85rem;
+    text-decoration: none;
+    transition: .2s;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+}
+
+.tab-pill:hover,
+.tab-pill.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* ── Cards / Section Cards ───────────────────────────────── */
+.card-panel {
+    background: var(--bg-white);
+    border-radius: var(--radius-md);
+    padding: 1.4rem 1.6rem;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 1.2rem;
+}
+
+.card-panel h5, .card-panel .card-heading {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: .85rem;
+    padding-bottom: .6rem;
+    border-bottom: 2px solid var(--border);
+}
+
+/* ── Job Card ────────────────────────────────────────────── */
+.job-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-md);
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow-sm);
+    border-left: 5px solid var(--primary);
+    transition: box-shadow .2s, transform .2s;
+}
+
+.job-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.job-card.applied { border-left-color: var(--success); }
+
+.job-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.company-name {
+    color: var(--primary-light);
+    font-weight: 600;
+    font-size: .92rem;
+}
+
+.meta-chip {
+    display: inline-block;
+    background: var(--bg-light);
+    color: var(--text-mid);
+    border-radius: var(--radius-sm);
+    padding: .15rem .65rem;
+    font-size: .8rem;
+    margin-right: .35rem;
+    margin-bottom: .3rem;
+}
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.btn-primary-caps {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: .5rem 1.3rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: .88rem;
+    cursor: pointer;
+    transition: .2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+}
+
+.btn-primary-caps:hover { background: var(--primary-light); color: white; }
+
+.btn-outline-caps {
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    padding: .5rem 1.3rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: .88rem;
+    cursor: pointer;
+    transition: .2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+}
+
+.btn-outline-caps:hover { background: var(--primary); color: white; }
+
+.btn-success-caps {
+    background: var(--success);
+    color: white;
+    border: none;
+    padding: .5rem 1.3rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn-success-caps:hover { background: #059669; }
+
+/* ── Status Pills ────────────────────────────────────────── */
+.pill {
+    padding: .25rem .8rem;
+    border-radius: var(--radius-pill);
+    font-size: .76rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.pill-pending     { background: #fef3c7; color: #92400e; }
+.pill-reviewed    { background: #dbeafe; color: #1e40af; }
+.pill-shortlisted { background: #e0e7ff; color: #3730a3; }
+.pill-accepted,
+.pill-hired,
+.pill-approved,
+.pill-verified    { background: #d1fae5; color: #065f46; }
+.pill-rejected    { background: #fee2e2; color: #991b1b; }
+.pill-closed,
+.pill-inactive    { background: #e5e7eb; color: #374151; }
+
+/* ── Data Table ──────────────────────────────────────────── */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table th {
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 2px solid var(--bg-light);
+    color: var(--text-mid);
+    font-size: .82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.data-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--bg-light);
+    font-size: .88rem;
+    color: var(--text-dark);
+}
+
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tbody tr:hover { background: var(--bg-light); }
+
+/* ── Quick Action Links ──────────────────────────────────── */
+.quick-action {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .9rem 1rem;
+    background: var(--bg-light);
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 600;
+    font-size: .9rem;
+    transition: .2s;
+    margin-bottom: .6rem;
+}
+
+.quick-action:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.quick-action i { width: 20px; text-align: center; }
+
+/* ── Alert Banner ────────────────────────────────────────── */
+.alert-banner {
+    background: #fffbeb;
+    border: 1.5px solid var(--warning);
+    border-radius: var(--radius-sm);
+    padding: .85rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    font-weight: 500;
+    color: #92400e;
+    margin-bottom: 1.25rem;
+}
+
+.alert-banner a { color: #b45309; font-weight: 700; }
+
+/* ── Profile Card ────────────────────────────────────────── */
+.profile-card {
+    background: var(--bg-white);
+    border-radius: var(--radius-md);
+    padding: 2rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.profile-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: var(--primary);
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0 auto 1rem;
+}
+
+/* ── Top Bar (Sidebar layouts) ───────────────────────────── */
+.top-bar {
+    height: var(--topbar-height);
+    background: var(--bg-white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 36px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.top-bar h2 {
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: .88rem;
+    color: var(--text-mid);
+}
+
+.admin-profile strong { color: var(--primary); }
+
+.avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: .85rem;
+    object-fit: cover;
+}
